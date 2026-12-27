@@ -1,18 +1,25 @@
 package com.jesus.control.modelo;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class Main {
-    public static void main (String[] args){
+    public static void main(String[] args) {
 
-        Cliente cliente = new Cliente("324456", "jesus", "rios", "324354245", "jesusmanuelriosmejia@gmail.com", "ocaña" );
+        Cliente cliente = new Cliente("324456", "jesus", "rios", "324354245", "jesusmanuelriosmejia@gmail.com", "ocaña");
         Cliente cliente1 = new Cliente();
 
         Proyecto proyecto = new Proyecto();
         cliente1.setNombre("andres");
 
+        proyecto.setNombre("quality shop");
+        proyecto.setCliente(cliente);
+        proyecto.setValor(new BigDecimal(500000));
+        proyecto.setEstado(EstadoProyecto.DESARROLLO);
 
-        System.out.println(cliente1.toString());
-        System.out.println(cliente.toString());
+        //proyecto.setFechaEntrega(LocalDate.of(2027, 03, 24)); PARA PONER FECHA DE ENTREGA
+
+        System.out.println(proyecto);
+
     }
 }
